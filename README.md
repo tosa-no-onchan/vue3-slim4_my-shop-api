@@ -8,7 +8,7 @@ $ sudo apt update
 $ sudo apt install -y php-cli php-sqlite3 php-mbstring php-xml composer unzip
 
 #### 1. リポジトリを取得
-$ git clone https://github.com
+$ git clone https://github.com/tosa-no-onchan/vue3-slim4_my-shop-api.git  my-shop-api  
 $ cd my-shop-api  
   
 #### 2. Slim 4（PHP）側のライブラリ復元（composer.json から vendor/ を自動生成）  

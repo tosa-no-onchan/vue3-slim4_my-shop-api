@@ -1,0 +1,27 @@
+# ==========================================
+# 1. ライブラリ・ビルド成果物（復元時にコマンドで自動生成するため除外）
+# ==========================================
+shop-backend/vendor/
+vue-shop-frontend/node_modules/
+vue-shop-frontend/dist/
+
+# ==========================================
+# 2. 本番・開発データ（顧客情報・画像・ログをGitHubに晒さない）
+# ==========================================
+shop-backend/database/*.sqlite
+shop-backend/database/*.sqlite-wal
+shop-backend/database/*.sqlite-shm
+shop-backend/public/shop/index.html
+shop-backend/public/shop/favicon.ico
+shop-backend/public/shop/uploads/*
+shop-backend/public/shop/assets/
+!shop-backend/public/shop/uploads/.gitkeep
+!shop-backend/database/.gitkeep
+
+# ==========================================
+# 3. 環境変数・OS/エディタの一時ファイル
+# ==========================================
+.env
+*.log
+.DS_Store
+.vscode/

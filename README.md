@@ -41,5 +41,48 @@ $ npm run dev
   
 #### 本番（ビルド版）として出力する場合  
 $ npm run build  
+上記場合は、下記フォルダー下に、frontend 側の index.html、assets フォルダーが、インストールされます。    
+my-shop-api/shop-backend/public/  
+```
+  shop/
+    .htaccess
+    index.html
+    favicon.ico
+    api/
+      .htaccess
+      define_variables.php
+      index.php
+    assets/
+    uploads/
+```
+
+#### X-server にアップロードした、フォルダー構成  
+```
+shop-backend/
+  etc フォルダー
+public_html/
+  shop/
+    .htaccess
+    index.html
+    favicon.ico
+    api/
+      .htaccess
+      define_variables.php
+      index.php
+    assets/
+    uploads/
+```
+##### ブラウザーでのアクセスは、  
+https://www.your-domian/shop  --- 利用者側  
+https://www.your-domian/shop/admin  --- 管理者側  
+
+
+#### 参照  
+[Ubuntu 24.04 PHP Vue3 + Slim4 で、Shopping Cart Site 作成。](https://www.netosa.com/blog/2026/11/ubuntu-2404-php-vue3-slim4-shpping-cart-site.html)  
+[C++ Light Http Server](https://github.com/tosa-no-onchan/raspi-java-http/tree/main/workspace-raspi/light_http_servers)  
+
+
+  
+
 
   

@@ -79,6 +79,8 @@ https://www.your-domian/shop/admin  --- 管理者側
 
 #### 参照  
 [Ubuntu 24.04 PHP Vue3 + Slim4 で、Shopping Cart Site 作成。](https://www.netosa.com/blog/2026/11/ubuntu-2404-php-vue3-slim4-shpping-cart-site.html)  
+
+Ubuntu 24.04 PC で、手軽に Http Server を試すなら、おんちゃんの C++ 自作簡易 Http Server がお勧めぞね!!  
 [C++ Light Http Server](https://github.com/tosa-no-onchan/raspi-java-http/tree/main/workspace-raspi/light_http_servers)  
 
 

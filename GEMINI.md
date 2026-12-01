@@ -5,7 +5,7 @@ Ubuntu 24.04 PHP 8 + Slim 4 + Vue3 で作成したショッピングカートシ
 - Backend: PHP: 8.x / Framework: Slim 4
 - Frontend: Vue3
 - MVC モデルの Model 部分は、Service + Model + Entities 構成です。
-- DB: Sqlit3
+- DB: Sqlite3
 
 ## 現在の実装済み機能(利用者側 / オープンサイト)
 - 商品一覧・詳細表示

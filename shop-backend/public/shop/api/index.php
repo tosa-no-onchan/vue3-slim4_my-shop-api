@@ -17,6 +17,9 @@ use App\Controllers\CustomerController;
 use App\Controllers\AdminAuthController;
 use App\Middleware\AdminAuthMiddleware;
 
+// Mail 
+use App\Services\MailService;
+
 // ★一時的なデバッグ用：画像アップロードリクエストが来たときだけ中身をファイルに書き出す
 //if ($_SERVER['REQUEST_METHOD'] === 'POST' && strpos($_SERVER['CONTENT_TYPE'] ?? '', 'multipart/form-data') !== false) {
 //    $debugLog = [
@@ -53,12 +56,14 @@ if($Fserver == 'local'){
     // 1. SQLite3 接続（エラー時に例外を投げる設定）
     //$pdo = new PDO('sqlite:' . __DIR__ . '/../database/shop.sqlite');
     $pdo = new PDO('sqlite:' . __DIR__ . '/../../../database/shop.sqlite'); //（3階層上へ変更）
+    $templateDir = __DIR__ . '/../../../templates';
 }
 // x-server
 else{
     require __DIR__ . '/../../../shop-backend/vendor/autoload.php';  //（3階層上へ変更）
     // 1. SQLite3 接続（エラー時に例外を投げる設定）
     $pdo = new PDO('sqlite:' . __DIR__ . '/../../../shop-backend/database/shop.sqlite'); //（3階層上へ変更）
+    $templateDir = __DIR__ . '/../../../shop-backend/templates';
 }
 
 $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
@@ -75,6 +80,14 @@ $img_url = '/shop/uploads';  // こいつを追加する
 $productModel      = new ProductModel($pdo);
 //$productService    = new ProductService($productModel);
 $productService = new ProductService($productModel, $uploadDir, $img_url);
+
+$mailService = new MailService(
+    $templateDir,
+    'noreply@netosa.com',
+    'Netosa オンラインショップ',
+    'info@netosa.com'
+);
+
 $productController = new ProductController($productService);
 
 // 管理者認証

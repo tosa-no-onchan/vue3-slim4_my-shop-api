@@ -14,6 +14,13 @@ const routes = [
     name: 'Checkout',
     component: () => import('@/views/shop/CheckoutView.vue')
   },
+  // 利用者 注文最終確認
+  {
+    path: '/confirm',
+    name: 'confirm',
+    component: () => import('@/views/shop/OrderConfirmView.vue')
+  },
+
   // --- 管理者側 ---
   {
     path: '/admin/login',

@@ -8,6 +8,14 @@ export const useCartStore = defineStore('cart', () => {
   const savedCart = localStorage.getItem(STORAGE_KEY)
   const items = ref(savedCart ? JSON.parse(savedCart) : [])
 
+  // ★追加：お届け先情報の一時保持用（画面遷移しても消えないようにする）
+  const customer = ref({
+    name: '',
+    email: '',
+    postal_code: '',
+    address: ''
+  })
+
   // 2. items が変化するたびに自動で localStorage へ保存（永続化）
   watch(
     items,
@@ -65,18 +73,32 @@ export const useCartStore = defineStore('cart', () => {
     items.value = items.value.filter((item) => item.id !== productId)
   }
 
+  // ★追加：お届け先情報をストアに保存する
+  const setCustomer = (customerData) => {
+    customer.value = { ...customerData }
+  }
+
   // カートを空にする（注文完了時などに使用）
   const clearCart = () => {
     items.value = []
+    // ★追加：注文完了時に顧客情報もリセット
+    customer.value = {
+      name: '',
+      email: '',
+      postal_code: '',
+      address: ''
+    }
   }
 
   return {
     items,
+    customer,
     totalCount,
     totalPrice,
     addItem,
     updateQuantity,
     removeItem,
+    setCustomer,
     clearCart
   }
 })
